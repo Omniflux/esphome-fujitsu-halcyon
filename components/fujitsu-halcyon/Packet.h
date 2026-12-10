@@ -177,6 +177,7 @@ constexpr struct BMS {
     constexpr static auto TokenDestinationType        = ByteMaskShiftData(1, 0b00100000);
     constexpr static auto TokenDestinationAddress     = ByteMaskShiftData(1, 0b00001111);
 
+    constexpr static auto Unknown2                    = ByteMaskShiftData(2, 0b10000000);
     constexpr static auto Type                        = ByteMaskShiftData(2, 0b01110000);
 
     constexpr static struct Config_ {
@@ -309,6 +310,8 @@ class Packet {
 
         AddressTypeEnum TokenDestinationType;
         uint8_t         TokenDestinationAddress;
+
+        uint8_t Unknown2;
 
         PacketTypeEnum Type;
 

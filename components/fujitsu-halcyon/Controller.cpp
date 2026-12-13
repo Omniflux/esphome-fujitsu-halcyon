@@ -73,12 +73,7 @@ void Controller::process_packet(const Packet::Buffer& buffer, bool lastPacketOnW
 
     // Process packets from Indoor Units
     if (packet.SourceType == AddressTypeEnum::IndoorUnit) {
-	// skip packets with this flag set
-        if (packet.Unknown2 == 1) {
-            ESP_LOGW(TAG, "Unknown2 flag set, discarding packet");
-
-	} else {
-	  switch (packet.Type) {
+	switch (packet.Type) {
             [[likely]] case PacketTypeEnum::Config:
                 if (this->initialization_stage == InitializationStageEnum::DetectFeatureSupport) {
                     // Advance to FindNextControllerTx (skip feature negotiation entirely) if
@@ -157,7 +152,9 @@ void Controller::process_packet(const Packet::Buffer& buffer, bool lastPacketOnW
                 if (this->initialization_stage == InitializationStageEnum::ZoneRequestEnabled)
                     this->set_initialization_stage(InitializationStageEnum::FindNextControllerTx);
                 break;
-          }
+	
+            default:
+            	ESP_LOGW(TAG, "Unknown packet type(%u) ignored", static_cast<uint8_t>(packet.Type));
         }
     } else {
         switch (packet.Type) {

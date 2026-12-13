@@ -17,7 +17,6 @@ Packet::Packet(Buffer buffer) {
     this->TokenDestinationType = static_cast<AddressTypeEnum>(getField(BMS.TokenDestinationType));
     this->TokenDestinationAddress = getField(BMS.TokenDestinationAddress);
 
-    this->Unknown2 = getField(BMS.Unknown2);
     this->Type = static_cast<PacketTypeEnum>(getField(BMS.Type));
 
     switch (this->Type) {

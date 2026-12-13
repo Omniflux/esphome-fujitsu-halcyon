@@ -73,7 +73,7 @@ void Controller::process_packet(const Packet::Buffer& buffer, bool lastPacketOnW
 
     // Process packets from Indoor Units
     if (packet.SourceType == AddressTypeEnum::IndoorUnit) {
-	switch (packet.Type) {
+        switch (packet.Type) {
             [[likely]] case PacketTypeEnum::Config:
                 if (this->initialization_stage == InitializationStageEnum::DetectFeatureSupport) {
                     // Advance to FindNextControllerTx (skip feature negotiation entirely) if

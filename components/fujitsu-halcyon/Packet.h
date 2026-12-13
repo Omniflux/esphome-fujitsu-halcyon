@@ -310,8 +310,6 @@ class Packet {
         AddressTypeEnum TokenDestinationType;
         uint8_t         TokenDestinationAddress;
 
-        uint8_t Unknown2;
-
         PacketTypeEnum Type;
 
         struct Config Config {};

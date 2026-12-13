@@ -152,6 +152,9 @@ void Controller::process_packet(const Packet::Buffer& buffer, bool lastPacketOnW
                 if (this->initialization_stage == InitializationStageEnum::ZoneRequestEnabled)
                     this->set_initialization_stage(InitializationStageEnum::FindNextControllerTx);
                 break;
+	
+            default:
+            	ESP_LOGW(TAG, "Unknown packet type(%u) ignored", static_cast<uint8_t>(packet.Type));
         }
     } else {
         switch (packet.Type) {

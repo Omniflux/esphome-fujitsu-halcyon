@@ -7,6 +7,8 @@
 #include <type_traits>
 
 #include <esphome/core/helpers.h>
+
+#include <hal/uart_ll.h>
 #include <soc/uart_reg.h>
 
 namespace esphome::fujitsu_general_airstage_h_controller {
@@ -141,7 +143,12 @@ void FujitsuHalcyonController::setup() {
     // Indoor units tolerate the malformed timing; OEM wired controllers do not, and
     // drop this component from the token ring after the initial handshake.
     // Reported upstream in espressif/esp-idf#12568, fix proposed in #12569, not merged.
+#if defined(UART_RS485_CONF_SYNC_REG)
+    REG_CLR_BIT(UART_RS485_CONF_SYNC_REG(uart_num), UART_DL0_EN_M | UART_DL1_EN_M);
+    uart_ll_update(UART_LL_GET_HW(uart_num));
+#else
     REG_CLR_BIT(UART_RS485_CONF_REG(uart_num), UART_DL0_EN_M | UART_DL1_EN_M);
+#endif
 
     this->controller = new fujitsu_general::airstage::h::Controller(
         this->controller_address_,
